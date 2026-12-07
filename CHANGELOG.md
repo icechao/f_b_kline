@@ -1,3 +1,11 @@
+## 0.0.9
+
+* expand the README with gestures, indicators, colors, and layout
+
+## 0.0.8
+
+* update the community QR code
+
 ## 0.0.7
 
 * rewrite the README around the current API
