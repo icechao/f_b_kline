@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 
 /// 文本位置枚举
@@ -9,7 +10,7 @@ class KTextPainter {
 
   KAlign? align;
 
-  get x {
+  double get x {
     return xParser?.call(_x) ?? _x;
   }
 
@@ -32,7 +33,7 @@ class KTextPainter {
   /// [top] text 是否向上
   /// [align] align [KAlign]
   /// [backGroundColor] backGroundColor
-  rendererText(Canvas canvas, InlineSpan span,
+  void rendererText(Canvas canvas, InlineSpan span,
       {bool top = false,
       KAlign? align,
       Color? backGroundColor,

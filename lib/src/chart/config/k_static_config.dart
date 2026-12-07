@@ -1,26 +1,90 @@
 import 'package:f_b_kline/src/chart/k_text_painter.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// K线的显示类型
-enum ChartGroupType { withVol, withVolSen, withSen, withNone }
+enum ChartGroupType {
+  /// 主图 + 成交量
+  withVol,
+
+  /// 主图 + 成交量 + 附图
+  withVolSen,
+
+  /// 主图 + 附图
+  withSen,
+
+  /// 仅主图
+  withNone,
+}
 
 /// 附图的指标类型
-enum ChartSenType { macd, kdj, wr, rsi, cci }
+enum ChartSenType {
+  /// MACD
+  macd,
+
+  /// KDJ
+  kdj,
+
+  /// WR
+  wr,
+
+  /// RSI
+  rsi,
+
+  /// CCI
+  cci,
+}
 
 /// 主图显示的类型
-enum ChartDisplayType { kline, timeLine }
+enum ChartDisplayType {
+  /// 蜡烛图
+  kline,
+
+  /// 分时线
+  timeLine,
+}
 
 /// 主图显示的指标类型
-enum MainDisplayType { boll, ma, none }
+enum MainDisplayType {
+  /// 布林带
+  boll,
+
+  /// 均线
+  ma,
+
+  /// 不绘制主图指标
+  none,
+}
 
 ///十字线的显示模式
-enum CrossType { followClose, followFinger, followAll }
+enum CrossType {
+  /// 纵线吸附收盘价
+  followClose,
+
+  /// 十字线跟随手指
+  followFinger,
+
+  /// 同时吸附收盘价并跟随手指
+  followAll,
+}
 
 /// X坐标的滑动模式
-enum XAxisType { flow, pin }
+enum XAxisType {
+  /// 时间标签随图表滚动
+  flow,
+
+  /// 时间标签固定在坐标轴上
+  pin,
+}
 
 ///选中手势的点击模式
-enum TapType { single, continuous }
+enum TapType {
+  /// 再次点击取消选中
+  single,
+
+  /// 点击后保持选中，直到点到新的位置
+  continuous,
+}
 
 ///静态常量工具不需要修改
 ///只需要在运行前修改代码
@@ -41,6 +105,7 @@ class KStaticConfig {
     return _instance!;
   }
 
+  /// 文字、背景和十字线颜色。
   ColorConfig colorConfig = ColorConfig();
 
   ///展示与实际值的计算因数  :
@@ -144,6 +209,7 @@ class KStaticConfig {
   ///十字线纵向渐变色关键点
   List<double>? colorStops = [0.1, 0.3, 0.7, 0.9];
 
+  /// 图表颜色表，键名见字段内注释。
   final chartColors = {
     ///默认文本颜色
     'text': Colors.blue,
@@ -315,6 +381,7 @@ class KIndexParams {
   int macdM = 9;
 }
 
+/// 图表用到的文字、背景和十字线颜色。
 class ColorConfig {
   ///十字线渐变色,仅在十字线竖线是宽线模式线生效
   List<Color> crossColors = [
@@ -353,7 +420,4 @@ class ColorConfig {
   set background(Color value) {
     _background = value;
   }
-
-
-
 }

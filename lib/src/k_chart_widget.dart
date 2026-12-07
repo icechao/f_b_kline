@@ -4,11 +4,15 @@ import 'dart:math';
 import 'package:f_b_kline/src/chart/background_painter.dart';
 import 'package:f_b_kline/src/chart/chart_painter.dart';
 import 'package:f_b_kline/src/export_k_chart.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 
 /// Kline chart Widget
 class KChartWidget extends StatefulWidget {
+  /// K 线数据和指标计算结果。
   final DataAdapter adapter;
+
+  /// 图表运行时配置，包括格式化和手势行为。
   final KRunConfig config;
 
   ///constructor
@@ -20,6 +24,7 @@ class KChartWidget extends StatefulWidget {
   }
 }
 
+/// [KChartWidget] 的状态，处理手势、平移动画和重绘。
 class KChartWidgetState extends State<KChartWidget>
     with
         TickerProviderStateMixin,

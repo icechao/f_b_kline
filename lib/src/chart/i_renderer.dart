@@ -1,6 +1,7 @@
 import 'package:f_b_kline/src/chart/k_matrix_util.dart';
 import 'package:f_b_kline/src/chart/k_text_painter.dart';
 import 'package:f_b_kline/src/export_k_chart.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// interface

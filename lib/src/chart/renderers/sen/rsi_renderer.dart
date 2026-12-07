@@ -7,6 +7,7 @@ import 'package:f_b_kline/src/chart/entity/k_line_entity.dart';
 import 'package:f_b_kline/src/chart/i_renderer.dart';
 import 'package:f_b_kline/src/chart/index.dart';
 import 'package:f_b_kline/src/chart/k_text_painter.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 class RsiRenderer extends IRenderer {

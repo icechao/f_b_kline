@@ -1,4 +1,5 @@
 import 'package:f_b_kline/src/chart/config/k_static_config.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// K线背景绘制画笔

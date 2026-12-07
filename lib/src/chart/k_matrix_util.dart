@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// 图形变换工具类
@@ -31,9 +32,9 @@ class KMatrixUtils {
     KMatrixUtils().mainMatrix = Matrix4.diagonal3Values(1, -1, 1);
 
     KMatrixUtils().mainMatrix!
-      ..translate(translateX, preTranslateY, 0.0)
-      ..scale(scaleX, scaleY, 1.0)
-      ..translate(0.0, translateY, 0.0);
+      ..translateByDouble(translateX, preTranslateY, 0.0, 1.0)
+      ..scaleByDouble(scaleX, scaleY, 1.0, 1.0)
+      ..translateByDouble(0.0, translateY, 0.0, 1.0);
     KMatrixUtils().mainMatrix!.applyToVector3Array(data);
   }
 
@@ -51,9 +52,9 @@ class KMatrixUtils {
     KMatrixUtils().volMatrix = Matrix4.diagonal3Values(1, -1, 1);
 
     KMatrixUtils().volMatrix!
-      ..translate(translateX, preTranslateY, 0.0)
-      ..scale(scaleX, scaleY, 1.0)
-      ..translate(0.0, translateY, 0.0);
+      ..translateByDouble(translateX, preTranslateY, 0.0, 1.0)
+      ..scaleByDouble(scaleX, scaleY, 1.0, 1.0)
+      ..translateByDouble(0.0, translateY, 0.0, 1.0);
     KMatrixUtils().volMatrix!.applyToVector3Array(data);
   }
 
@@ -71,9 +72,9 @@ class KMatrixUtils {
     KMatrixUtils().senMatrix = Matrix4.diagonal3Values(1, -1, 1);
 
     KMatrixUtils().senMatrix!
-      ..translate(translateX, preTranslateY, 0.0)
-      ..scale(scaleX, scaleY, 1.0)
-      ..translate(0.0, translateY, 0.0);
+      ..translateByDouble(translateX, preTranslateY, 0.0, 1.0)
+      ..scaleByDouble(scaleX, scaleY, 1.0, 1.0)
+      ..translateByDouble(0.0, translateY, 0.0, 1.0);
 
     KMatrixUtils().senMatrix!.applyToVector3Array(data);
   }

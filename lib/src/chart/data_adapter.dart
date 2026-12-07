@@ -2,20 +2,37 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:f_b_kline/src/export_k_chart.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 
 ///数据适配器
 class DataAdapter {
+  /// 当前 K 线数据。
   List<KLineEntity> data = [];
+
+  /// 数据条数。
   int dataLength = 0;
+
+  /// 主图绘制用的点。
   List<double> mainDisplayPoints = [];
+
+  /// 成交量绘制用的点。
   List<double> volDisplayPoints = [];
+
+  /// 附图绘制用的点。
   List<double> senDisplayPoints = [];
+
+  /// 指标计算所在的 isolate。
   Isolate? isolate;
 
+  /// 数据变化通知。
   StreamController dataController = StreamController.broadcast();
+
+  /// 图表类型变化通知。
   StreamController<dynamic> typeController =
       StreamController<dynamic>.broadcast();
+
+  /// 平移变化通知。
   StreamController<double> translateController =
       StreamController<double>.broadcast();
 
@@ -65,8 +82,10 @@ class DataAdapter {
     translateController.add(translate);
   }
 
+  /// 发往指标计算 isolate 的端口。
   late SendPort sendPort;
 
+  /// 创建适配器，并在后台 isolate 中计算指标。
   DataAdapter() {
     _initReceive();
   }
@@ -91,6 +110,7 @@ class DataAdapter {
     );
   }
 
+  /// 停止指标计算 isolate。
   void dispose() {
     isolate?.kill();
   }
@@ -98,7 +118,7 @@ class DataAdapter {
 
 /// new thread
 /// [sendPort]  sendPort [SendPort]
-_isolateFuture(SendPort sendPort) {
+void _isolateFuture(SendPort sendPort) {
   ReceivePort receivePort = ReceivePort();
 
   receivePort.listen((message) {

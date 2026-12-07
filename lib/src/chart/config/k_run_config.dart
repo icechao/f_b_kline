@@ -12,6 +12,7 @@ import 'package:f_b_kline/src/chart/renderers/sen/rsi_renderer.dart';
 import 'package:f_b_kline/src/chart/renderers/sen/wr_renderer.dart';
 import 'package:f_b_kline/src/chart/renderers/vol_renderer.dart';
 import 'package:f_b_kline/src/chart/renderers/x_axis_renderer.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 ///日期格式化
@@ -23,33 +24,61 @@ typedef ValueFormatter = String Function(num?);
 ///价格信息构建
 typedef TextBuilder = TextSpan? Function(double?);
 
+/// 选中某根 K 线时，信息窗每一行的标题和数值。
 typedef InfoBuilder = Map<TextSpan, TextSpan> Function(KLineEntity);
 
 ///单例类,K线运行时类库
 ///不需要修改运行时配置
 class KRunConfig {
+  /// 主图、成交量、附图的坐标变换。
   final KMatrixUtils matrixUtils = KMatrixUtils();
 
+  /// 时间轴与十字线的时间格式化。
   final DateFormatter dateFormatter;
+
+  /// 主图价格格式化。
   final ValueFormatter mainValueFormatter;
+
+  /// 成交量数值格式化。
   final ValueFormatter volValueFormatter;
 
+  /// 十字线信息窗的内容。
   final InfoBuilder infoBuilder;
 
+  /// 选中价格标签。
   final TextBuilder selectedPriceBuilder;
 
+  /// 图表宽高，单位为逻辑像素。
   late double height, width;
+
+  /// 主图、成交量、附图的布局区域。
   Rect? mainRect, volRect, senRect;
 
+  /// 横向平移，单位为像素。
   double translateX = double.nan;
+
+  /// 当前横向、纵向缩放。
   double scaleX = 1, scaleY = 1;
+
+  /// 成交量和附图数值映射到屏幕时的基线。
   double volBaseY = 0.0, senBaseY = 0.0;
+
+  /// 最后一根 K 线右侧留白，单位为像素。
   double kRightSpace = KStaticConfig().kRightSpace;
+
+  /// 当前缩放下单根 K 线占用的宽度。
   double chartScaleWidth = KStaticConfig().candleItemWidth;
 
+  /// 主图和 X 轴绘制器。
   late IRenderer mainRenderer, xAxisRenderer;
+
+  /// 成交量绘制器。当前布局不显示成交量时为空。
   IRenderer? volRenderer;
+
+  /// 附图绘制器。当前布局不显示附图时为空。
   IRenderer? senRenderer;
+
+  /// 屏幕内第一根和最后一根 K 线的下标。
   late int screenLeft, screenRight;
 
   /// K线显示类型
@@ -76,8 +105,13 @@ class KRunConfig {
   ///主图与量图颜色同步
   late Color chartColor;
 
-  /// 手势触发时按住的位置
-  double? selectedX, selectedY;
+  /// 手势选中位置的横坐标。
+  double? selectedX;
+
+  /// 手势选中位置的纵坐标。
+  double? selectedY;
+
+  /// 选中的 K 线下标。
   int? selectedIndex;
 
   /// constructor

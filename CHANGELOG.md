@@ -1,3 +1,13 @@
+## 0.0.7
+
+* rewrite the README around the current API
+
+## 0.0.6+1
+
+* upgrade flutter version
+* add an example app and document the public API
+* replace deprecated matrix and color APIs
+
 ## 0.0.5
 
 * fix one line calc issue

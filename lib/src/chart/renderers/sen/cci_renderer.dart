@@ -6,6 +6,7 @@ import 'package:f_b_kline/src/chart/config/k_static_config.dart';
 import 'package:f_b_kline/src/chart/i_renderer.dart';
 import 'package:f_b_kline/src/chart/index.dart';
 import 'package:f_b_kline/src/chart/k_text_painter.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../../entity/k_line_entity.dart';
@@ -53,7 +54,7 @@ class CciRenderer extends IRenderer {
       var text = buildTextSpan(
           'CCI(${KIndexParams().cciCount}):${data.cci!.toStringAsFixed(2)}',
           color: KStaticConfig().chartColors['cci']);
-      KTextPainter(config.volRect?.left??0, config.senRect?.top??0)
+      KTextPainter(config.volRect?.left ?? 0, config.senRect?.top ?? 0)
           .rendererText(canvas, text);
     }
   }

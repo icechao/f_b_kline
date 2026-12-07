@@ -7,7 +7,8 @@ import 'package:f_b_kline/src/chart/entity/k_line_entity.dart';
 /// 计算数据指标,运算会在子线程中进行
 /// 计算完成后会自动发送到主线程
 class DataUtil {
-  static calculate(List<KLineEntity> dataList) {
+  /// 计算 MA、BOLL、成交量、KDJ、MACD、RSI、WR、CCI。
+  static void calculate(List<KLineEntity> dataList) {
     _calcMA(dataList, KIndexParams().mainMa1, KIndexParams().mainMa2,
         KIndexParams().mainMa3);
     _calcBOLL(dataList, KIndexParams().bollN, KIndexParams().bollK);
@@ -26,7 +27,7 @@ class DataUtil {
   /// [firParam] firParam
   /// [senParam] senParam
   /// [thrParam]thrParam
-  static _calcMA(
+  static void _calcMA(
       List<KLineEntity> dataList, int firParam, int senParam, int thrParam) {
     double fir = 0.0, sen = 0.0, thi = 0.0;
     if (dataList.isNotEmpty) {

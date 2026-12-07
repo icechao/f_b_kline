@@ -6,6 +6,7 @@ import 'rsi_entity.dart';
 import 'rw_entity.dart';
 import 'volume_entity.dart';
 
+/// K 线字段集合，包含价格、成交量和各项指标。
 class KEntity
     with
         CandleEntity,

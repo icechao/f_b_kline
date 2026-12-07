@@ -1,0 +1,16 @@
+name: f_b_kline_example
+description: Example app for the f_b_kline chart.
+publish_to: none
+
+environment:
+  sdk: '>=3.0.1 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  f_b_kline:
+    path: ../
+  intl: ^0.20.3
+
+flutter:
+  uses-material-design: true

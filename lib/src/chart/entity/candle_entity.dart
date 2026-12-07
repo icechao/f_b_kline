@@ -1,7 +1,15 @@
+/// 蜡烛图价格和均线、布林带。
 mixin CandleEntity {
+  /// 开盘价。
   late double open;
+
+  /// 最高价。
   late double high;
+
+  /// 最低价。
   late double low;
+
+  /// 收盘价。
   late double close;
 
   ///均线
@@ -18,5 +26,6 @@ mixin CandleEntity {
   ///  下轨线
   double? dn;
 
+  /// 布林带中轨均线。
   double? bollMa;
 }

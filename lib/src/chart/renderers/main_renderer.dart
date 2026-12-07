@@ -7,6 +7,7 @@ import 'package:f_b_kline/src/chart/entity/k_line_entity.dart';
 import 'package:f_b_kline/src/chart/i_renderer.dart';
 import 'package:f_b_kline/src/chart/index.dart';
 import 'package:f_b_kline/src/chart/k_text_painter.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 class MainRenderer extends IRenderer {
@@ -202,7 +203,7 @@ class MainRenderer extends IRenderer {
       List<double> l, double close, double lX, double x, ui.Canvas canvas) {
     Color chartColor = KStaticConfig().chartColors['timeLine'] as ui.Color;
     fillPaint.shader ??= LinearGradient(
-            colors: [chartColor, (chartColor).withOpacity(0.05)],
+            colors: [chartColor, chartColor.withValues(alpha: 0.05)],
             stops: const [0.05, 1.0],
             begin: Alignment.topCenter,
             tileMode: TileMode.clamp,
